@@ -127,4 +127,25 @@ class MesaPartes
         }
         return lista.OrderBy(x => x.Folios).ToList();
     }
+
+    // ESTADÍSTICA: cuántos trámites hay de cada tipo
+    public Dictionary<string, int> ContarPorTipo()
+    {
+        Dictionary<string, int> conteo = new Dictionary<string, int>();
+
+        // Todos los tipos empiezan en 0, así los que no tienen trámites también aparecen
+        foreach (string tipo in Tipos)
+        {
+            conteo[tipo] = 0;
+        }
+
+        foreach (Tramite t in tramites.Values)
+        {
+            if (conteo.ContainsKey(t.TipoTramite))
+            {
+                conteo[t.TipoTramite]++;
+            }
+        }
+        return conteo;
+    }
 }

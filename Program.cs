@@ -20,7 +20,8 @@ class Program
             else if (opcion == "2") ConsultarPorCodigo(mesa);
             else if (opcion == "3") ListarOrdenado(mesa, false);
             else if (opcion == "4") ListarOrdenado(mesa, true);
-            else if (opcion == "5")
+            else if (opcion == "5") MostrarEstadisticas(mesa);
+            else if (opcion == "6")
             {
                 salir = true;
                 Console.WriteLine("Hasta pronto.");
@@ -36,7 +37,8 @@ class Program
         Console.WriteLine("2. Consultar por código");
         Console.WriteLine("3. Listar ordenado por folios (menor a mayor)");
         Console.WriteLine("4. Listar ordenado por folios (mayor a menor)");
-        Console.WriteLine("5. Salir");
+        Console.WriteLine("5. Ver estadísticas por tipo de trámite");
+        Console.WriteLine("6. Salir");
         Console.WriteLine("Elige una opción:");
     }
 
@@ -123,6 +125,26 @@ class Program
         foreach (var fila in listaOrdenada)
         {
             fila.Mostrar();
+        }
+    }
+
+    static void MostrarEstadisticas(MesaPartes mesa)
+    {
+        if (mesa.Cantidad == 0)
+        {
+            Console.WriteLine("No hay solicitudes registradas.");
+            return;
+        }
+
+        Dictionary<string, int> conteo = mesa.ContarPorTipo();
+
+        Console.WriteLine("\n=== ESTADÍSTICAS DE TRÁMITES ===");
+        Console.WriteLine($"Total de trámites: {mesa.Cantidad}\n");
+
+        foreach (var par in conteo)
+        {
+            double porcentaje = par.Value * 100.0 / mesa.Cantidad;
+            Console.WriteLine($"{par.Key,-24} {par.Value,3} trámite(s)  {porcentaje,6:F1}%");
         }
     }
 }
